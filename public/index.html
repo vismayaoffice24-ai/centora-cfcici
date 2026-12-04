@@ -1,0 +1,995 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0">
+  
+  <title>CFCICI Assisted Gold Sales | Centora Gold &amp; Diamonds</title>
+  <!-- Login-protected portal: keep it out of search indexes (Req 5) -->
+  <meta name="robots" content="noindex, nofollow">
+  
+  
+
+  <!-- Favicon using Centora logo -->
+  <link rel="icon" type="image/png" href="assets/centora-favicon.png">
+
+  <!-- Google Fonts: Open Sans (Weights 300 to 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+
+  <!-- html2pdf.js (pinned cdnjs bundle for client-side invoice PDF generation) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- Shopify Required Header Hook -->
+  
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/components.css">
+
+  <!-- Dynamic Theme Settings CSS Variables (Configurable from Theme Editor) -->
+  <style>
+    :root {
+      --primary-orange: #f07f22;
+      --secondary-green: #49a447;
+      --text-dark: #000000;
+      --bg-white: #ffffff;
+    }
+  </style>
+
+  <!-- Dynamic CDN Asset Resolver for Shopify -->
+  <script>
+    window.SHOPIFY_THEME = true;
+    window.DEFAULT_LOGO_URL = "assets/centora-logo.png";
+    window.ASSET_URL_MAP = {
+      'centora-logo.png': "assets/centora-logo.png",
+      'hero-banner.svg': "assets/hero-banner.svg",
+      'hero-model.png': "assets/hero-model.png",
+      'ring-1.svg': "assets/ring-1.svg",
+      'ring-2.svg': "assets/ring-2.svg",
+      'ring-3.svg': "assets/ring-3.svg",
+      'ring-4.svg': "assets/ring-4.svg",
+      'earring-1.svg': "assets/earring-1.svg",
+      'earring-2.svg': "assets/earring-2.svg",
+      'earring-3.svg': "assets/earring-3.svg",
+      'earring-4.svg': "assets/earring-4.svg",
+      'chain-1.svg': "assets/chain-1.svg",
+      'chain-2.svg': "assets/chain-2.svg",
+      'chain-3.svg': "assets/chain-3.svg",
+      'chain-4.svg': "assets/chain-4.svg",
+      'locket-1.svg': "assets/locket-1.svg",
+      'locket-2.svg': "assets/locket-2.svg",
+      'locket-3.svg': "assets/locket-3.svg",
+      'locket-4.svg': "assets/locket-4.svg",
+      'coin-1g.svg': "assets/coin-1g.svg",
+      'coin-2g.svg': "assets/coin-2g.svg",
+      'coin-4g.svg': "assets/coin-4g.svg",
+      'coin-8g.svg': "assets/coin-8g.svg"
+    };
+    window.resolveAssetUrl = function(path) {
+      if (!path) return '';
+      if (path.startsWith('data:') || path.startsWith('http://') || path.startsWith('https://')) return path;
+      var filename = path.split('/').pop().split('?')[0];
+      if (window.ASSET_URL_MAP && window.ASSET_URL_MAP[filename]) {
+        return window.ASSET_URL_MAP[filename];
+      }
+      return path;
+    };
+  </script>
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. INTRO / SPLASH SCREEN (Centora Logo Only with Soft Fade-and-Scale Animation)
+       ========================================================================= -->
+  <div class="intro-screen-overlay" id="introScreen" onclick="window.app.proceedFromIntroToLogin()" title="Click to continue">
+    <div class="ix-glow"></div>
+    <div class="intro-logo-container">
+      <img class="intro-brand-logo" src="assets/centora-logo.png" alt="Centora Gold &amp; Diamonds - CFCICI">
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       2. LOGIN SCREEN (Authentication Gate)
+       ========================================================================= -->
+  <div class="login-screen-overlay" id="loginScreen" style="display: none;">
+    <div class="login-card">
+
+      <!-- Brand panel (transparent logo pieces, same as intro animation) -->
+      <aside class="login-brand">
+        <div class="lb-glow"></div>
+        <img class="lb-logo-img" src="assets/centora-logo.png" alt="Centora Gold &amp; Diamonds - CFCICI">
+        <p class="lb-note">Assisted Gold Sales Portal</p>
+      </aside>
+
+      <!-- Form panel -->
+      <section class="login-panel">
+
+        <!-- VIEW A: PORTAL CHOICE -->
+        <div id="loginChoiceView" class="login-view-pane" style="display: none;">
+          <h2 class="login-title">Welcome back</h2>
+          <p class="login-choice-intro">Select your portal to continue</p>
+          <div class="login-portal-options">
+            <button type="button" class="btn-portal-large btn-staff-portal" onclick="window.app.showStaffLoginForm()">
+              <span class="portal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+              <div class="portal-text-wrap">
+                <span class="portal-title">Agent Login</span>
+                <span class="portal-sub">CFCICI employees and agents</span>
+              </div>
+              <span class="portal-arrow">&rarr;</span>
+            </button>
+
+            <button type="button" class="btn-portal-large btn-admin-portal" onclick="window.app.showAdminLoginForm()">
+              <span class="portal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <div class="portal-text-wrap">
+                <span class="portal-title">Admin Login</span>
+                <span class="portal-sub">Users, stock, rates and reports</span>
+              </div>
+              <span class="portal-arrow">&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW B: STAFF LOGIN FORM -->
+        <div id="staffLoginFormView" class="login-view-pane" style="display: none;">
+          <h2 class="login-title">Login</h2>
+          <p class="login-choice-intro">Sign in with your User ID or registered mobile number</p>
+
+          <div id="staffLoginErrorMsg" class="login-error-alert" style="display: none;"></div>
+
+          <form id="staffLoginForm" onsubmit="window.app.handleStaffLoginSubmit(event)">
+            <div class="form-group">
+              <label for="staffLoginCode">User ID or Mobile Number</label>
+              <div class="input-wrap"><span class="input-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><input type="text" id="staffLoginCode" class="form-control" placeholder="Staff ID or Mobile Number" required autocomplete="username"></div>
+            </div>
+            <div class="form-group">
+              <label for="staffLoginPassword">Password</label>
+              <div class="input-wrap"><span class="input-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><input type="password" id="staffLoginPassword" class="form-control" placeholder="Enter Password" required autocomplete="current-password"><button type="button" class="pw-toggle" aria-label="Show or hide password" onclick="var i=document.getElementById('staffLoginPassword');i.type=i.type==='password'?'text':'password'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+            </div>
+            <button type="submit" class="btn-login-submit">Login &rarr;</button>
+          </form>
+          <div class="login-alt-links">
+            <button type="button" class="btn-text-link" onclick="window.app.showStaffRegisterForm()">New agent? Request registration</button>
+            <button type="button" class="btn-text-link" onclick="alert('Please contact a Centora Admin. They can reset your password from the Admin panel.')">Forgot password?</button>
+          </div>
+        </div>
+
+        <!-- VIEW D: AGENT SELF-REGISTRATION (needs Admin approval) -->
+        <div id="staffRegisterView" class="login-view-pane" style="display: none;">
+          <button type="button" class="btn-back-link" onclick="window.app.showStaffLoginForm()">&larr; Back</button>
+          <h2 class="login-title">Agent Registration</h2>
+          <p class="login-choice-intro">An Admin must approve your request before you can log in.</p>
+          <div id="staffRegisterMsg" class="login-error-alert" style="display: none;"></div>
+          <form id="staffRegisterForm" onsubmit="window.app.handleStaffRegisterSubmit(event)">
+            <div class="form-group"><label for="regName">Name</label><input type="text" id="regName" class="form-control" required autocomplete="name"></div>
+            <div class="form-group"><label for="regPhone">Phone Number</label><input type="tel" id="regPhone" class="form-control" maxlength="10" inputmode="numeric" required autocomplete="tel"></div>
+            <div class="form-group"><label for="regCode">Employee Code</label><input type="text" id="regCode" class="form-control" required></div>
+            <div class="form-group"><label for="regPassword">Password</label><input type="password" id="regPassword" class="form-control" minlength="6" required autocomplete="new-password"></div>
+            <button type="submit" class="btn-login-submit">Submit for approval &rarr;</button>
+          </form>
+        </div>
+
+        <!-- VIEW C: ADMIN LOGIN FORM -->
+        <div id="adminLoginFormView" class="login-view-pane" style="display: none;">
+          <button type="button" class="btn-back-link" onclick="window.app.showLoginChoice()">&larr; Back</button>
+          <h2 class="login-title">Admin Login</h2>
+          <p class="login-choice-intro">Authorised administrators only</p>
+
+          <div id="adminLoginErrorMsg" class="login-error-alert" style="display: none;"></div>
+
+          <form id="adminLoginForm" onsubmit="window.app.handleAdminLoginSubmit(event)">
+            <div class="form-group">
+              <label for="adminUsername">Admin Username</label>
+              <div class="input-wrap"><span class="input-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><input type="text" id="adminUsername" class="form-control" placeholder="Enter Admin Username" required autocomplete="username"></div>
+            </div>
+            <div class="form-group">
+              <label for="adminPassword">Admin Password</label>
+              <div class="input-wrap"><span class="input-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><input type="password" id="adminPassword" class="form-control" placeholder="Enter Admin Password" required autocomplete="current-password"><button type="button" class="pw-toggle" aria-label="Show or hide password" onclick="var i=document.getElementById('adminPassword');i.type=i.type==='password'?'text':'password'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+            </div>
+            <button type="submit" class="btn-login-submit">Login to Admin &rarr;</button>
+          </form>
+        </div>
+
+        <p class="login-footer">&copy; Centora Gold &amp; Diamonds &middot; CFCICI</p>
+      </section>
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       3. MAIN SHOWROOM APPLICATION (Unlocked After Staff Login)
+       ========================================================================= -->
+  <div id="mainAppContainer" style="display: none;">
+
+    <!-- TOP TICKER & SESSION BAR -->
+    <header class="site-header">
+      <div class="header-top-bar">
+        <div class="gold-rate-ticker-wrap">
+          <span class="pulse-indicator"></span>
+          <span class="rate-text">
+            LIVE GOLD RATE (TODAY): 
+            <strong>22K (916)</strong> <span class="rate-val" id="tickerRate22k">₹7,150/g</span> | 
+            <strong>24K (999)</strong> <span class="rate-val" id="tickerRate24k">₹7,800/g</span> <span class="rate-src" id="tickerRateSrc" style="opacity:.75;font-size:11px;margin-left:8px"></span>
+          </span>
+        </div>
+
+        <div class="header-staff-session">
+          <div id="headerUserBadge">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN NAVIGATION BAR -->
+      <div class="header-main-nav">
+        <div class="brand-identity" onclick="window.app.navigateTo('collection')" style="cursor: pointer;">
+          <img src="assets/centora-logo.png" alt="Centora Logo" class="brand-main-logo">
+          <div class="brand-company-title">
+            <span class="co-name">CFCICI</span>
+            <span class="co-sub">GOLD &amp; DIAMONDS</span>
+          </div>
+        </div>
+
+        <!-- 4 REQUIRED PAGES (Saving Schemes Hidden) -->
+        <ul class="nav-links-menu">
+          <li><a href="javascript:void(0)" class="nav-link active" data-page="collection" onclick="window.app.navigateTo('collection')">Collections</a></li>
+          <li><a href="javascript:void(0)" class="nav-link" data-page="coin" onclick="window.app.navigateTo('coin')">Coins</a></li>
+          <li><a href="javascript:void(0)" class="nav-link" data-page="jewellery" onclick="window.app.navigateTo('jewellery')">Jewellery</a></li>
+          <li><a href="javascript:void(0)" class="nav-link" data-page="about" onclick="window.app.navigateTo('about')">About Us</a></li>
+        </ul>
+
+        <div class="header-action-tools">
+          <button type="button" class="btn-nav-action" onclick="window.invoiceController.openInvoiceRegister()">
+            📋 Invoices
+          </button>
+          <button type="button" class="btn-bag-primary" onclick="window.app.openCartDrawer()">
+            <span>👜 Booking Bag</span>
+            <span class="cart-count-badge" id="cartBadgeCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <!-- SHOPIFY MAIN CONTENT LAYOUT HOOK -->
+    <div id="shopifyMainContentArea">
+      <!-- =========================================================================
+     CFCICI CENTORA GOLD & DIAMONDS - SHOPIFY HOME & STOREFRONT TEMPLATE
+     ========================================================================= -->
+
+
+
+<script id="cfcici-products-json" type="application/json">
+[]
+</script>
+
+
+
+
+<!-- =======================================================================
+     PAGE 1: COLLECTION VIEW
+     ======================================================================= -->
+<main class="app-page-view active" id="view-collection">
+  <div class="page-container">
+    <!-- Hero Banner -->
+    <section class="hero-banner-section hero-split">
+      <div class="hero-copy">
+        <h1 class="hero-title">Gold you can wear every day, up to 8 grams.</h1>
+        <p class="hero-sub">Chains, rings, earrings, lockets and 24K coins in 22K (916) BIS hallmarked gold. Priced live at today's rate, booked in minutes for your customer.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn-hero-primary" onclick="window.app.navigateTo('jewellery')">Browse Jewellery</button>
+          <button type="button" class="btn-hero-ghost" onclick="window.app.navigateTo('coin')">View Gold Coins</button>
+        </div>
+      </div>
+      <img src="assets/hero-model.png" alt="Bride wearing Centora lightweight gold jewellery" class="hero-model-img" width="450" height="555">
+    </section>
+
+    <!-- Highlights Row -->
+    <div class="section-header-luxury">
+      <div class="section-pretitle">Lightweight collection</div>
+      <h2 class="section-title">Every piece weighs up to 8 grams</h2>
+      <p class="section-desc">
+        22K (916) BIS hallmarked gold, priced live at today's rate with making charge, discount and GST shown clearly.
+      </p>
+    </div>
+
+    <!-- Curated Rings Preview -->
+    <div style="margin-bottom: 40px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+        <h3 style="color: var(--primary-orange); font-size: 20px;">Rings</h3>
+        <button type="button" class="btn-text-link" onclick="window.app.navigateTo('jewellery'); window.app.setCategoryFilter('ring')">View All Rings &rarr;</button>
+      </div>
+      <div class="products-cards-grid" id="featuredRingsBox">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Curated Lockets Preview -->
+    <div style="margin-bottom: 40px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+        <h3 style="color: var(--primary-orange); font-size: 20px;">Lockets</h3>
+        <button type="button" class="btn-text-link" onclick="window.app.navigateTo('jewellery'); window.app.setCategoryFilter('locket')">View All Lockets &rarr;</button>
+      </div>
+      <div class="products-cards-grid" id="featuredLocketsBox">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </div>
+</main>
+
+
+<!-- =======================================================================
+     PAGE 2: COIN VIEW (24K 999 Fine Gold Bullion Coins)
+     ======================================================================= -->
+<main class="app-page-view" id="view-coin">
+  <div class="page-container">
+    <div class="section-header-luxury">
+      <div class="section-pretitle">Gold coins</div>
+      <h2 class="section-title">24K (999.9) gold coins</h2>
+      <p class="section-desc">
+        Priced at the current 24K rate. Only coins up to the 8 g limit are listed; the final coin variants are to be confirmed with Centora.
+      </p>
+    </div>
+
+    <div class="products-cards-grid" id="coinsGrid">
+      <!-- Rendered dynamically by JS: 1g, 2g, 4g, 8g coins -->
+    </div>
+  </div>
+</main>
+
+
+<!-- =======================================================================
+     PAGE 3: JEWELLERY VIEW (Full 16 SKU Catalog: Ring, Earring, Chain, Locket)
+     ======================================================================= -->
+<main class="app-page-view" id="view-jewellery">
+  <div class="page-container">
+    <div class="section-header-luxury">
+      <div class="section-pretitle">Jewellery</div>
+      <h2 class="section-title">Chains, rings, earrings and lockets</h2>
+      <p class="section-desc">
+        Prices update with the daily gold rate.
+      </p>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="catalog-controls-bar">
+      <div class="category-filter-tabs">
+        <button type="button" class="cat-filter-btn active" data-category="all" onclick="window.app.setCategoryFilter('all')">All (0)</button>
+        <button type="button" class="cat-filter-btn" data-category="ring" onclick="window.app.setCategoryFilter('ring')">Rings (0)</button>
+        <button type="button" class="cat-filter-btn" data-category="earring" onclick="window.app.setCategoryFilter('earring')">Earrings (0)</button>
+        <button type="button" class="cat-filter-btn" data-category="chain" onclick="window.app.setCategoryFilter('chain')">Chains (0)</button>
+        <button type="button" class="cat-filter-btn" data-category="locket" onclick="window.app.setCategoryFilter('locket')">Lockets (0)</button>
+      </div>
+
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <div class="catalog-search-wrap">
+          <span class="catalog-search-icon">🔍</span>
+          <input type="text" class="catalog-search-input" placeholder="Search by name or design code" oninput="window.app.handleSearchInput(event)">
+        </div>
+      </div>
+    </div>
+
+    <!-- 16 SKU Product Cards Grid -->
+    <div class="products-cards-grid" id="jewelleryGrid">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </div>
+</main>
+
+
+<!-- =======================================================================
+     PAGE 4: ABOUT US VIEW
+     ======================================================================= -->
+<main class="app-page-view" id="view-about">
+  <div class="page-container">
+    <div class="about-hero-box">
+      <h2 class="about-hero-title">About CFCICI Centora Gold &amp; Diamonds</h2>
+      <p class="about-lead">
+        Centora Gold &amp; Diamonds operates as the flagship fine jewellery division of Centreal Bazaar India Pvt. Ltd. Officially inaugurated with Kerala megastar <strong>Mammootty</strong>, our core philosophy is to transform gold from a heavy locker asset into stylish, everyday wearable luxury.
+      </p>
+    </div>
+
+    <div class="about-features-grid">
+      <div class="about-feat-card">
+        <div class="about-feat-icon">💎</div>
+        <h3 class="about-feat-title">100% BIS 916 Hallmarked</h3>
+        <p style="font-size: 13.5px; color: var(--text-muted);">
+          Every piece of gold jewellery carries the statutory Bureau of Indian Standards (BIS) Hallmark with unique HUID laser engraving.
+        </p>
+      </div>
+
+      <div class="about-feat-card">
+        <div class="about-feat-icon">⚖️</div>
+        <h3 class="about-feat-title">Lightweight Innovation</h3>
+        <p style="font-size: 13.5px; color: var(--text-muted);">
+          Designs with real presence that stay within 8 grams, so they are easy to wear every day.
+        </p>
+      </div>
+
+      <div class="about-feat-card">
+        <div class="about-feat-icon">🤝</div>
+        <h3 class="about-feat-title">Transparent Pricing</h3>
+        <p style="font-size: 13.5px; color: var(--text-muted);">
+          The daily gold rate, making charge, discount and GST are shown before every booking and locked once the customer confirms.
+        </p>
+      </div>
+    </div>
+
+    <!-- Showroom Information Card -->
+    <div class="about-showroom-card">
+      <div class="showroom-info">
+        <h3>Flagship Showroom Destination</h3>
+        <ul class="showroom-details-list">
+          <li>📍 <strong>Address:</strong> Supra Tower, Edappally-Pukkattupady Road, Kakkanad, Kochi, Kerala - 682021</li>
+          <li>📞 <strong>Customer Care:</strong> +91 484 298 7654 / +91 98470 12345</li>
+          <li>📧 <strong>Official Email:</strong> care@centora.co.in / sales@cfcici.com</li>
+          <li>⏰ <strong>Operating Hours:</strong> Monday – Sunday: 10:00 AM – 8:30 PM</li>
+          <li>🏢 <strong>Corporate Entity:</strong> CFCICI Jewellery Division / Centreal Bazaar India Pvt. Ltd.</li>
+        </ul>
+      </div>
+      <div class="map-placeholder-box">
+        <div style="font-size: 38px; margin-bottom: 8px;">🗺️</div>
+        <strong style="color: var(--primary-orange);">Centora Flagship Showroom</strong>
+        <p style="font-size: 12px; color: #444; margin-top: 4px;">Kakkanad, Near Vallathol Junction, Kochi</p>
+        <a href="https://maps.google.com/?q=Supra+Tower+Kakkanad+Centora" target="_blank" class="btn-action-small" style="margin-top: 10px;">
+          Open in Google Maps &nearr;
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+    </div>
+
+
+    <!-- =======================================================================
+         FOOTER
+         ======================================================================= -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <div class="logo-plain" style="margin-bottom: 14px;">
+            <img src="assets/centora-logo.png" alt="Centora Logo" class="footer-logo">
+          </div>
+          <p class="footer-about-text">
+            <strong>CFCICI Centora Gold &amp; Diamonds</strong> is an everyday luxury fine jewellery destination delivering certified 22K (916) and 24K (999) ornaments. Proudly rooted in Kerala with modern, lightweight elegance.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Showroom Collections</h4>
+          <ul class="footer-links-list">
+            <li><a href="javascript:void(0)" onclick="window.app.navigateTo('jewellery'); window.app.setCategoryFilter('ring')">Rings (&lt; 8g)</a></li>
+            <li><a href="javascript:void(0)" onclick="window.app.navigateTo('jewellery'); window.app.setCategoryFilter('earring')">Earrings (&lt; 8g)</a></li>
+            <li><a href="javascript:void(0)" onclick="window.app.navigateTo('jewellery'); window.app.setCategoryFilter('chain')">Chains (&lt; 8g)</a></li>
+            <li><a href="javascript:void(0)" onclick="window.app.navigateTo('jewellery'); window.app.setCategoryFilter('locket')">Lockets (&lt; 8g)</a></li>
+            <li><a href="javascript:void(0)" onclick="window.app.navigateTo('coin')">24K Gold Coins</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Agent Tools</h4>
+          <ul class="footer-links-list">
+            <li><a href="javascript:void(0)" onclick="window.invoiceController.openInvoiceRegister()">Past Tax Invoices</a></li>
+            <li><a href="javascript:void(0)" onclick="window.app.openCartDrawer()">Active Booking Bag</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kochi Flagship Store</h4>
+          <p class="footer-about-text" style="font-size: 12.5px;">
+            Supra Tower, Edappally-Pukkattupady Road, Kakkanad, Kochi, Kerala - 682021<br>
+            Helpline: +91 484 298 7654<br>
+            GSTIN: 32AABCC1234D1Z5
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>&copy; 2026 CFCICI Centora Gold &amp; Diamonds. All Rights Reserved.</span>
+        <span>BIS Hallmark Certified HM-916-2026-KL • Every item up to 8 g</span>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- =========================================================================
+       4. SEPARATE FULL-PAGE ADMIN PANEL - STAFF MANAGEMENT
+       ========================================================================= -->
+  <div id="adminAppContainer" class="admin-full-page" style="display: none;">
+    <!-- ADMIN PANEL HEADER -->
+    <header class="admin-site-header">
+      <div class="admin-header-inner">
+        <div class="admin-brand-wrap">
+          <div class="logo-plain">
+            <img src="assets/centora-logo.png" alt="Centora Logo" class="admin-header-logo">
+          </div>
+          <div class="admin-header-titles">
+            <h1 class="admin-main-title" id="adminPanelTitle">Admin Panel</h1>
+            <span class="admin-subtitle">Centora Gold &amp; Diamonds · CFCICI Assisted Gold Sales</span>
+          </div>
+        </div>
+
+        <div class="admin-header-actions">
+          <div class="admin-bell-wrap" id="adminBellWrap">
+            <button type="button" class="admin-bell-btn" id="adminBellBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" onclick="window.adminExt.toggleBell(event)">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+              <span class="admin-bell-badge" id="adminBellBadge" style="display:none">0</span>
+            </button>
+            <div class="admin-bell-panel" id="adminBellPanel" style="display:none" role="region" aria-label="Notifications"></div>
+          </div>
+          <div class="admin-user-pill">
+            <span class="admin-user-icon">🛡️</span>
+            <div class="admin-user-info">
+              <span class="admin-user-name" id="adminUserName">Chief Administrator</span>
+              <span class="admin-user-role" id="adminUserRole">Super Admin</span>
+            </div>
+          </div>
+          <button type="button" id="adminToWebsiteBtn" class="btn-admin-logout" style="display:none;margin-right:8px" onclick="window.app.showMainApp()">
+            🌐 Website Portal
+          </button>
+          <button type="button" class="btn-admin-logout" onclick="window.app.handleAdminLogout()">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ADMIN CONTENT MAIN -->
+    <main class="admin-main-content">
+      <div class="admin-content-container">
+
+        <!-- ROW: STAFF REGISTRATION / EDIT FORM -->
+        <div class="admin-card staff-form-card">
+          <div class="admin-card-header">
+            <div class="card-header-icon" id="staffFormIcon">➕</div>
+            <div style="flex: 1;">
+              <h2 class="admin-card-title" id="staffFormTitle">Register new user</h2>
+              <p class="admin-card-desc" id="staffFormDesc">Add a new showroom employee. Staff can log in with their ID and password to access the showroom portal.</p>
+            </div>
+            <button type="button" id="btnCancelEditStaff" class="btn-cancel-edit" style="display: none;" onclick="window.app.cancelStaffEdit()">
+              ✕ Cancel Edit
+            </button>
+          </div>
+
+          <form id="adminStaffForm" onsubmit="window.app.handleAdminSaveStaff(event)">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="adminStaffName">Full Name *</label>
+                <input type="text" id="adminStaffName" class="form-control" placeholder="e.g. Arun Kumar" required>
+              </div>
+
+              <div class="form-group">
+                <label for="adminStaffCode">Staff ID / Code</label>
+                <input type="text" id="adminStaffCode" class="form-control" placeholder="Auto-generated if left blank (e.g. CFC-EMP104)">
+                <small class="field-hint" id="staffCodeHint">Leave blank to auto-generate unique ID, or enter custom code.</small>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="adminStaffPhone">Mobile Number *</label>
+                <input type="tel" id="adminStaffPhone" class="form-control" placeholder="e.g. +91 98470 54321" required>
+              </div>
+
+              <div class="form-group">
+                <label for="adminStaffEmail">Email Address</label>
+                <input type="email" id="adminStaffEmail" class="form-control" placeholder="e.g. arun.k@cfcici.com">
+              </div>
+
+              <div class="form-group">
+                <label for="adminStaffRole">Showroom Role *</label>
+                <select id="adminStaffRole" class="form-control" required>
+                  <option value="Global Admin">Global Admin</option>
+                  <option value="Tenant Admin">Tenant Admin</option>
+                  <option value="Agent/User">Agent/User</option>
+                  <option value="Centora Staff">Centora Staff</option>
+                  <option value="CFCICI Staff">CFCICI Staff</option>
+                  <option value="Owner">Owner</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2" id="staffPasswordRow">
+              <div class="form-group">
+                <label for="adminStaffPassword">Initial Password *</label>
+                <input type="password" id="adminStaffPassword" class="form-control" placeholder="Set initial staff password">
+              </div>
+              <div class="form-group" style="display: flex; align-items: flex-end;">
+                <button type="submit" id="btnSaveStaff" class="btn-primary-luxury" style="width: 100%; height: 46px;">
+                  ➕ Register Staff Member
+                </button>
+              </div>
+            </div>
+
+            <div id="staffEditSubmitRow" style="display: none; justify-content: flex-end; gap: 12px; margin-top: 10px;">
+              <button type="button" class="btn-secondary-outline" onclick="window.app.cancelStaffEdit()">Cancel</button>
+              <button type="submit" class="btn-primary-luxury" style="width: auto; padding: 10px 28px;">💾 Save Staff Changes</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ROW: STAFF DIRECTORY TABLE -->
+        <div class="admin-card staff-table-card">
+          <div class="admin-card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h2 class="admin-card-title">All users</h2>
+              <p class="admin-card-desc">Active and inactive employees. Manage access credentials, status, and details.</p>
+            </div>
+            <div class="staff-count-badge" id="staffTotalCountBadge">
+              Total Staff: <strong id="staffTotalCount">0</strong>
+            </div>
+          </div>
+
+          <div class="data-table-wrapper">
+            <table class="admin-data-table">
+              <thead>
+                <tr>
+                  <th style="width: 12%;">Staff ID</th>
+                  <th style="width: 20%;">Employee Name</th>
+                  <th style="width: 15%;">Mobile</th>
+                  <th style="width: 18%;">Role</th>
+                  <th style="width: 12%;">Status</th>
+                  <th style="width: 23%; text-align: center;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminStaffTableBody">
+                <!-- Dynamically rendered rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+
+  <!-- =========================================================================
+       MODALS & DRAWERS (Universal)
+       ========================================================================= -->
+
+  <!-- 1. CART DRAWER -->
+  <div class="cart-drawer-overlay" id="cartDrawer" onclick="if(event.target === this) window.app.closeCartDrawer()">
+    <div class="cart-drawer-panel">
+      <div class="cart-drawer-header">
+        <h3>👜 Booking Bag (1 item per invoice)</h3>
+        <button type="button" class="btn-close-modal" style="color: #FFF;" onclick="window.app.closeCartDrawer()">&times;</button>
+      </div>
+
+      <div class="cart-drawer-body" id="cartDrawerItemsList"></div>
+
+      <div class="cart-drawer-footer">
+        <div class="drawer-totals-row">
+          <span>Net weight:</span>
+          <strong id="cartDrawerTotalWeight">0.00 g</strong>
+        </div>
+        <div class="drawer-totals-row">
+          <span>Final amount:</span>
+          <span class="drawer-grand-total" id="cartDrawerGrandTotal">₹0</span>
+        </div>
+        <button type="button" class="btn-checkout-drawer" id="cartCheckoutBtn" onclick="window.app.proceedToCustomerBilling()">
+          Continue to customer details &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CHECKOUT MODAL (CUSTOMER PHONE LOOKUP & KYC) -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-container modal-lg">
+      <div class="modal-header">
+        <h3>📋 Customer details &amp; KYC</h3>
+        <button type="button" class="btn-close-modal" onclick="window.checkout.closeCheckoutModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="checkoutStaffBadge"></div>
+
+        <div class="checkout-grid-layout">
+          <div class="checkout-form-col">
+            <div class="form-group">
+              <label for="customerLookupPhone">Enter Customer Mobile Number *</label>
+              <div style="font-size:12.5px;color:#6b6b6b;margin:-2px 0 6px;">Saved customer aanenkil details automatic aayi varum. Puthiya customer aanenkil form thurakkum.</div>
+              <div class="phone-lookup-input-group">
+                <input type="tel" id="customerLookupPhone" class="form-control" placeholder="10-digit mobile number" maxlength="10">
+                <button type="button" class="btn-lookup-phone" onclick="window.checkout.handleCustomerLookup()">Look up / Add new</button>
+              </div>
+              <div class="lookup-result-box" id="customerLookupResult"></div>
+            </div>
+
+            <div id="existingCustomerCard" style="display: none;"></div>
+
+            <form id="newCustomerForm" style="display: none;" onsubmit="window.checkout.handleRegisterCustomer(event)">
+              <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; margin-top: 10px;">
+                <div style="font-size: 14px; font-weight: 700; color: var(--primary-orange); margin-bottom: 10px;">Customer details</div>
+
+                <div style="display: grid; grid-template-columns: 80px 1fr 1fr; gap: 8px;">
+                  <div class="form-group">
+                    <label>Title</label>
+                    <select id="newCustSalutation" class="form-control">
+                      <option value="Mr.">Mr.</option>
+                      <option value="Mrs.">Mrs.</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>First Name *</label>
+                    <input type="text" id="newCustFirstName" class="form-control" placeholder="First Name" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" id="newCustLastName" class="form-control" placeholder="Last Name">
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                  <div class="form-group">
+                    <label>Customer Code</label>
+                    <input type="text" id="newCustCode" class="form-control" readonly>
+                  </div>
+                  <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="newCustPhone" class="form-control" readonly>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="newCustEmail">Email ID</label>
+                  <input type="email" id="newCustEmail" class="form-control" placeholder="Optional. The invoice PDF is sent here too">
+                </div>
+
+                <div class="form-group">
+                  <label>Full Residential Address *</label>
+                  <textarea id="newCustAddress" class="form-control" rows="2" placeholder="House/Flat No, Street, City, District, PIN Code" required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label>Mandatory KYC Document Type *</label>
+                  <div class="kyc-type-selector">
+                    <label class="kyc-radio-label">
+                      <input type="radio" name="kycTypeRadio" value="Aadhar" checked onchange="window.checkout.handleKycTypeChange('Aadhar')">
+                      <span>Aadhaar (12 digits)</span>
+                    </label>
+                    <label class="kyc-radio-label">
+                      <input type="radio" name="kycTypeRadio" value="PAN" onchange="window.checkout.handleKycTypeChange('PAN')">
+                      <span>PAN (10 characters)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div id="aadharFieldsBox" style="background: #F8F9FA; padding: 12px; border-radius: 8px; border: 1px solid #E5E7EB; margin-bottom: 14px;">
+                  <div class="form-group">
+                    <label for="aadharNumberInput">Aadhaar Number *</label>
+                    <input type="text" id="aadharNumberInput" class="form-control" placeholder="e.g. 5489 2104 7789" maxlength="14">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label>Upload Aadhaar (JPG, PNG or PDF, max 2 MB) *</label>
+                    <input type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" class="form-control" onchange="window.checkout.handleKycFileUpload(event, 'Aadhar')">
+                    <div class="kyc-file-name" id="aadharDocName"></div>
+                    <div class="doc-upload-preview-wrap">
+                      <img id="aadharDocPreview" class="doc-preview-img" alt="Aadhar Preview">
+                    </div>
+                  </div>
+                </div>
+
+                <div id="panFieldsBox" style="display: none; background: #F8F9FA; padding: 12px; border-radius: 8px; border: 1px solid #E5E7EB; margin-bottom: 14px;">
+                  <div class="form-group">
+                    <label for="panNumberInput">PAN Number (10 Digits) *</label>
+                    <input type="text" id="panNumberInput" class="form-control" placeholder="e.g. ABCDE1234F" maxlength="10" style="text-transform: uppercase;">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label>Upload PAN (JPG, PNG or PDF, max 2 MB) *</label>
+                    <input type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" class="form-control" onchange="window.checkout.handleKycFileUpload(event, 'PAN')">
+                    <div class="kyc-file-name" id="panDocName"></div>
+                    <div class="doc-upload-preview-wrap">
+                      <img id="panDocPreview" class="doc-preview-img" alt="PAN Preview">
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-primary-luxury">
+                  Save customer &amp; continue to price summary &rarr;
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="checkout-summary-col">
+            <div class="checkout-summary-title">Item being booked</div>
+            <div id="checkoutItemsSummary"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. OTP VERIFICATION MODAL -->
+  <div class="modal-overlay" id="otpModal">
+    <div class="modal-container" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>📲 Customer OTP Verification</h3>
+        <button type="button" class="btn-close-modal" onclick="window.checkout.closeOtpModal()">&times;</button>
+      </div>
+
+      <div class="modal-body otp-modal-inner">
+        <div class="otp-icon-wrap">🔐</div>
+        <h4 style="color: var(--primary-orange); font-size: 18px; margin-bottom: 6px;">Authenticate Purchase</h4>
+        <div class="otp-instructions">
+          A verification OTP has been generated for customer <br>
+          <strong id="otpTargetName"></strong> on mobile <strong id="otpTargetPhone"></strong>
+        </div>
+
+        <div class="otp-quick-fill-hint" id="otpDemoHint" onclick="window.checkout.quickFillOtp()">
+          ⚡ Quick Test Mode: Click to Auto-Fill OTP (<span id="quickFillOtpVal">123456</span>)
+        </div>
+
+        <div class="otp-inputs-grid">
+          <input type="text" maxlength="1" id="otpDigit1" class="otp-box" oninput="if(this.value.length === 1) document.getElementById('otpDigit2').focus()">
+          <input type="text" maxlength="1" id="otpDigit2" class="otp-box" oninput="if(this.value.length === 1) document.getElementById('otpDigit3').focus()">
+          <input type="text" maxlength="1" id="otpDigit3" class="otp-box" oninput="if(this.value.length === 1) document.getElementById('otpDigit4').focus()">
+          <input type="text" maxlength="1" id="otpDigit4" class="otp-box" oninput="if(this.value.length === 1) document.getElementById('otpDigit5').focus()">
+          <input type="text" maxlength="1" id="otpDigit5" class="otp-box" oninput="if(this.value.length === 1) document.getElementById('otpDigit6').focus()">
+          <input type="text" maxlength="1" id="otpDigit6" class="otp-box" oninput="if(this.value.length === 1) document.getElementById('btnConfirmOtp').focus()">
+        </div>
+
+        <div class="otp-timer-row">
+          OTP valid for: <strong id="otpTimerDisplay">01:00</strong>
+          <button type="button" id="btnResendOtp" class="btn-resend-link" disabled onclick="window.checkout.resendOtp()">Resend OTP</button>
+        </div>
+
+        <button type="button" id="btnConfirmOtp" class="btn-primary-luxury" onclick="window.checkout.verifyOtpAndConfirmOrder()">
+          Verify OTP &amp; confirm loan booking &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. TAX INVOICE MODAL (BILLING PAGE: DOWNLOAD ONLY) -->
+  <div class="modal-overlay" id="invoiceModal">
+    <div class="modal-container modal-xl">
+      <div class="modal-header">
+        <h3>🧾 Tax Invoice</h3>
+        <div class="inv-header-actions" style="display: flex; gap: 10px; align-items: center;">
+          <button type="button" class="btn-action-small" onclick="window.invoiceController.shareInvoice('whatsapp')">WhatsApp</button>
+          <button type="button" class="btn-action-small" onclick="window.invoiceController.shareInvoice('email')">Email</button>
+          <button type="button" class="btn-primary-luxury" id="btnDownloadBill" onclick="window.invoiceController.downloadBillPdf()" style="padding: 9px 20px; font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px;">
+            <span>📥</span> Download Bill
+          </button>
+          <button type="button" class="btn-close-modal" onclick="window.invoiceController.closeInvoiceModal()" title="Close">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="invoiceModalContent"></div>
+    </div>
+  </div>
+
+  <!-- 5. INVOICE REGISTER -->
+  <div class="modal-overlay" id="invoiceRegisterModal">
+    <div class="modal-container modal-lg">
+      <div class="modal-header">
+        <h3>📋 My invoices</h3>
+        <button type="button" class="btn-close-modal" onclick="window.invoiceController.closeInvoiceRegister()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="data-table-wrapper">
+          <table class="admin-data-table">
+            <thead>
+              <tr>
+                <th>Invoice No.</th>
+                <th>Date &amp; Time</th>
+                <th>Customer</th>
+                <th>Agent</th>
+                <th>Item</th>
+                <th>Invoice Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="invoiceRegisterTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. LIVE GOLD RATE MODAL -->
+  <div class="modal-overlay" id="goldRateModal">
+    <div class="modal-container" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>🔴 Live Gold Rate Management</h3>
+        <button type="button" class="btn-close-modal" onclick="window.app.closeGoldRateModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;">
+          Update today's bullion market rates per gram. Changing these rates will <strong>instantly recalculate</strong> all product prices across the showroom catalog, cart, and billing!
+        </p>
+
+        <form id="editGoldRateForm" onsubmit="window.app.handleSaveGoldRate(event)">
+          <div class="form-group">
+            <label for="editRate22kInput">22K Gold Rate (₹ / Gram) * [916 BIS Hallmark]</label>
+            <input type="number" id="editRate22kInput" class="form-control" step="1" min="1000" max="25000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="editRate24kInput">24K Pure Gold Rate (₹ / Gram) * [999.9 Fine Gold]</label>
+            <input type="number" id="editRate24kInput" class="form-control" step="1" min="1000" max="25000" required>
+          </div>
+
+          <div class="modal-footer" style="padding: 12px 0 0 0; background: transparent; border: none;">
+            <button type="button" class="btn-action-small" onclick="window.app.closeGoldRateModal()">Cancel</button>
+            <button type="submit" class="btn-primary-luxury" style="width: auto; padding: 10px 24px;">Update Bullion Rates &rarr;</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICE SUMMARY (mandatory confirmation before booking) -->
+  <div class="modal-overlay" id="priceSummaryModal">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3>Price summary</h3>
+        <button type="button" class="btn-close-modal" onclick="window.checkout.closePriceSummary()" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="priceSummaryBody"></div>
+        <button type="button" id="btnPriceProceed" class="btn-primary-luxury" disabled onclick="window.checkout.confirmPriceAndProceed()" style="margin-top:14px">Proceed to OTP verification &rarr;</button>
+        <p class="ps-lock" style="margin-top:10px">Payment is not taken here. CFCICI converts this purchase into a loan.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div class="modal-overlay" id="productModal" onclick="if(event.target===this)window.app.closeProductModal()">
+    <div class="modal-container product-modal">
+      <div class="modal-header">
+        <h3>Product Details</h3>
+        <button type="button" class="btn-close-modal" onclick="window.app.closeProductModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body product-modal-body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 7. ADMIN SET PASSWORD MODAL -->
+  <div class="modal-overlay" id="adminPasswordModal">
+    <div class="modal-container" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3>🔑 Set New Password for Staff</h3>
+        <button type="button" class="btn-close-modal" onclick="window.app.closeAdminPasswordModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px;">
+          Set a new login password for employee <strong id="pwdTargetStaffName"></strong> (<span id="pwdTargetStaffCode"></span>):
+        </p>
+        <form id="adminSetPasswordForm" onsubmit="window.app.handleSaveNewStaffPassword(event)">
+          <input type="hidden" id="pwdTargetStaffCodeInput">
+          <div class="form-group">
+            <label for="newStaffPasswordInput">Enter New Password *</label>
+            <input type="password" id="newStaffPasswordInput" class="form-control" placeholder="Enter new password" required autocomplete="new-password">
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+            <button type="button" class="btn-action-small" onclick="window.app.closeAdminPasswordModal()">Cancel</button>
+            <button type="submit" class="btn-primary-luxury" style="width: auto; padding: 9px 22px;">Update Password &rarr;</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SCRIPTS -->
+  <script>window.CFCICI_API = "/api";</script>
+  <script src="assets/state-manager.js"></script>
+  <script>window.CFCICI_OTP_API = window.CFCICI_API;</script>
+  <script>window.CFCICI_RATE_API = "https://centora-goldrate.vismayaoffice24.workers.dev"; window.CFCICI_RATE_REFRESH_MIN = 30;</script>
+  <script src="assets/checkout.js"></script>
+  <script src="assets/invoice.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/admin-ext.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "centora-cfcici-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Node.js backend for Centora CFCICI Assisted Gold Sales (no npm dependencies)",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "import-firebase": "node scripts/import-firebase.js",
+    "set-admin-password": "node scripts/set-admin-password.js"
+  }
+}

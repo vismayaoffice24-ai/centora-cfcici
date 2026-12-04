@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" width="100%" height="100%">
+  <defs>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="60%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <radialGradient id="heroGlow" cx="70%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#f07f22" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#49a447" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffa659"/>
+      <stop offset="50%" stop-color="#f07f22"/>
+      <stop offset="100%" stop-color="#d36814"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6cd16a"/>
+      <stop offset="100%" stop-color="#49a447"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1400" height="520" fill="url(#heroBg)"/>
+  <rect width="1400" height="520" fill="url(#heroGlow)"/>
+
+  <!-- Subtle ornamental geometric lines -->
+  <g opacity="0.12" stroke="#f07f22" stroke-width="1.5">
+    <circle cx="1050" cy="260" r="180" fill="none"/>
+    <circle cx="1050" cy="260" r="240" fill="none" stroke-dasharray="8 6"/>
+    <circle cx="1050" cy="260" r="300" fill="none"/>
+  </g>
+
+  <!-- Typography & Copy -->
+  <g transform="translate(100, 160)">
+    <!-- Badge -->
+    <rect x="0" y="0" width="240" height="34" rx="17" fill="rgba(240, 127, 34, 0.18)" stroke="#f07f22" stroke-width="1.5"/>
+    <text x="120" y="22" font-family="'Open Sans', sans-serif" font-size="12" font-weight="700" fill="#f07f22" text-anchor="middle" letter-spacing="2">LIGHTWEIGHT COLLECTION</text>
+    
+    <text x="0" y="85" font-family="'Open Sans', sans-serif" font-size="44" font-weight="800" fill="url(#orangeGrad)">PURE CRAFTSMANSHIP</text>
+    <text x="0" y="135" font-family="'Open Sans', sans-serif" font-size="44" font-weight="800" fill="#ffffff">BELOW 1 PAVAN (8 GRAMS)</text>
+
+    <text x="0" y="185" font-family="'Open Sans', sans-serif" font-size="16" fill="#e0e0e0" max-width="600">
+      Handcrafted 22K 916 BIS Hallmarked Rings, Earrings, Chains &amp; Lockets designed for everyday luxury.
+    </text>
+    
+    <!-- Highlights Pill row -->
+    <g transform="translate(0, 220)">
+      <rect x="0" y="0" width="170" height="40" rx="8" fill="#1a1a1a" stroke="#49a447" stroke-width="1.2"/>
+      <text x="85" y="25" font-family="'Open Sans', sans-serif" font-size="13" font-weight="600" fill="#49a447" text-anchor="middle">✓ 100% BIS Hallmarked</text>
+      
+      <rect x="185" y="0" width="170" height="40" rx="8" fill="#1a1a1a" stroke="#f07f22" stroke-width="1.2"/>
+      <text x="270" y="25" font-family="'Open Sans', sans-serif" font-size="13" font-weight="600" fill="#f07f22" text-anchor="middle">⚖️ Strictly Below 8gm</text>
+
+      <rect x="370" y="0" width="180" height="40" rx="8" fill="#1a1a1a" stroke="#ffffff" stroke-width="1"/>
+      <text x="460" y="25" font-family="'Open Sans', sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">💰 Live Rate Pricing</text>
+    </g>
+  </g>
+
+  <!-- Illustration on Right Side -->
+  <g transform="translate(1050, 260)">
+    <circle cx="0" cy="0" r="140" fill="#f07f22" opacity="0.15"/>
+    <ellipse cx="0" cy="90" rx="95" ry="16" fill="#000000" opacity="0.6" filter="blur(6px)"/>
+    
+    <ellipse cx="-35" cy="10" rx="75" ry="50" fill="none" stroke="url(#orangeGrad)" stroke-width="16" transform="rotate(-20)"/>
+    <ellipse cx="35" cy="-10" rx="75" ry="50" fill="none" stroke="url(#greenGrad)" stroke-width="12" stroke-dasharray="14 4" transform="rotate(25)"/>
+    
+    <circle cx="0" cy="-15" r="16" fill="#ffffff" filter="drop-shadow(0 0 10px #f07f22)"/>
+    <path d="M 0 -35 L 5 -20 L 20 -15 L 5 -10 L 0 5 L -5 -10 L -20 -15 L -5 -20 Z" fill="#f07f22"/>
+  </g>
+</svg>
